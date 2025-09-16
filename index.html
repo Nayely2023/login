@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validación Workana - Nayely Dominguez</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-500 to-purple-600 min-h-screen flex items-center justify-center">
+  <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-gray-800 mb-2 text-center">Validación Workana</h2>
+    <p class="text-center text-sm text-gray-500 mb-6">
+      Página creada por <span class="font-semibold text-indigo-600">Nayely Dominguez</span> para validar perfil en Workana 🚀
+    </p>
+    
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+        <input type="email" id="email" name="email" autocomplete="email" required
+          class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required
+          class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+      </div>
+
+      <button id="btnValidar" type="submit"
+        class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+        Validar
+      </button>
+    </form>
+
+    <!-- Mensajes -->
+    <div id="mensaje" class="mt-4 text-center text-sm"></div>
+
+    <p class="mt-6 text-sm text-gray-500 text-center">
+      ¿No tienes cuenta? 
+      <a href="#" id="btnRegistro" class="text-indigo-600 hover:underline">Regístrate</a>
+    </p>
+  </div>
+
+  <!-- Modal de registro simulado -->
+  <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+    <div class="bg-white rounded-xl shadow-lg p-6 w-full max-w-sm text-center">
+      <h3 class="text-lg font-bold mb-2">Registro</h3>
+      <p class="text-sm text-gray-600 mb-4">Funcionalidad en desarrollo 🚧</p>
+      <button onclick="document.getElementById('modal').classList.add('hidden')" 
+        class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const usuariosValidos = {
+      "nayely@example.com": "1234",
+      "prueba@correo.com": "abcd"
+    };
+
+    const form = document.getElementById("loginForm");
+    const btn = document.getElementById("btnValidar");
+    const msg = document.getElementById("mensaje");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email || !password) {
+        msg.textContent = "Por favor completa todos los campos.";
+        msg.className = "mt-4 text-center text-sm text-red-600";
+        return;
+      }
+
+      // Estado de validación
+      btn.disabled = true;
+      btn.textContent = "Validando...";
+
+      setTimeout(() => {
+        if (usuariosValidos[email] === password) {
+          msg.textContent = "¡Bienvenida, Nayely! 🎉";
+          msg.className = "mt-4 text-center text-sm text-green-600";
+        } else {
+          msg.textContent = "Correo o contraseña incorrectos.";
+          msg.className = "mt-4 text-center text-sm text-red-600";
+        }
+
+        btn.disabled = false;
+        btn.textContent = "Validar";
+      }, 1000);
+    });
+
+    // Abrir modal de registro simulado
+    document.getElementById("btnRegistro").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("modal").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
